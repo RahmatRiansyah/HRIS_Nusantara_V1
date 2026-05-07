@@ -113,8 +113,8 @@ class EmployeeListActivity : AppCompatActivity() {
     }
 
     private fun updateUI(list: List<Employee>) {
-        val label = if (userRole == "DEPT_MANAGER") "anggota tim" else "karyawan"
-        tvCount.text = "Total: ${list.size} $label"
+        val label = if (userRole == "DEPT_MANAGER") getString(R.string.label_team_members) else getString(R.string.label_employees)
+        tvCount.text = getString(R.string.employee_count_format, list.size, label)
         rvEmployees.visibility  = if (list.isEmpty()) View.GONE  else View.VISIBLE
         layoutEmpty.visibility  = if (list.isEmpty()) View.VISIBLE else View.GONE
         if (list.isNotEmpty()) adapter.updateData(list)

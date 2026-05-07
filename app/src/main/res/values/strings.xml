@@ -1,3 +1,41 @@
 <resources>
     <string name="app_name">HRIS Nusantara</string>
+    <string name="error_empty_credentials">Username dan Password wajib diisi!</string>
+    <string name="error_invalid_credentials">Username atau Password salah!</string>
+
+    <!-- Dashboard Strings -->
+    <string name="welcome_format">Halo, %1$s! 👋</string>
+    <string name="role_admin">🔧 Admin System</string>
+    <string name="role_hr_manager">👔 HR Manager</string>
+    <string name="role_dept_manager">👨‍💼 Department Manager</string>
+    <string name="role_employee">👤 Karyawan</string>
+
+    <!-- Menu Items -->
+    <string name="menu_employee">Karyawan</string>
+    <string name="menu_recruitment">Rekrutmen</string>
+    <string name="menu_attendance">Absensi</string>
+    <string name="menu_payroll">Penggajian</string>
+    <string name="menu_evaluation">Evaluasi</string>
+    <string name="menu_user_management">Kelola Akun</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="menu_my_team">Tim Saya</string>
+    <string name="menu_team_attendance">Absensi Tim</string>
+    <string name="menu_approve_leave">Approve Cuti</string>
+    <string name="menu_team_evaluation">Evaluasi Tim</string>
+    <string name="menu_my_profile">Profil Saya</string>
+    <string name="menu_request_leave">Ajukan Cuti</string>
+    <string name="menu_pay_slip">Slip Gaji</string>
+
+    <string name="coming_soon_format">%1$s segera hadir!</string>
+
+    <!-- Employee List Strings -->
+    <string name="label_team_members">anggota tim</string>
+    <string name="label_employees">karyawan</string>
+    <string name="employee_count_format">Total: %1$d %2$s</string>
+
+    <!-- Add Employee Strings -->
+    <string name="error_fill_all_fields">Mohon isi semua field yang wajib (*)</string>
+    <string name="error_id_exists">ID %1$s sudah digunakan!</string>
+    <string name="success_add_employee">✅ Karyawan %1$s berhasil ditambahkan!\n🔑 Akun: %2$s / %3$s</string>
+    <string name="default_employee_password">karyawan123</string>
 </resources>

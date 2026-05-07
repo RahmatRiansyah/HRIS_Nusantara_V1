@@ -68,7 +68,7 @@ class DashboardActivity : AppCompatActivity() {
         tvAvatar  = findViewById(R.id.tvAvatar)
 
         tvAvatar.text  = username.firstOrNull()?.uppercase() ?: "U"
-        tvWelcome.text = "Halo, $username! 👋"
+        tvWelcome.text = getString(R.string.welcome_format, username)
         tvRole.text    = getRoleLabel(userRole)
 
         updateDateTime()
@@ -97,50 +97,51 @@ class DashboardActivity : AppCompatActivity() {
     }
 
     private fun getRoleLabel(role: String) = when (role) {
-        "ADMIN"        -> "🔧 Admin System"
-        "HR_MANAGER"   -> "👔 HR Manager"
-        "DEPT_MANAGER" -> "👨‍💼 Department Manager"
-        "EMPLOYEE"     -> "👤 Karyawan"
+        "ADMIN"        -> getString(R.string.role_admin)
+        "HR_MANAGER"   -> getString(R.string.role_hr_manager)
+        "DEPT_MANAGER" -> getString(R.string.role_dept_manager)
+        "EMPLOYEE"     -> getString(R.string.role_employee)
         else           -> role
     }
 
     private fun setupMenuByRole() {
         val menus = when (userRole) {
             "ADMIN" -> listOf(
-                Triple("👥", "Karyawan",    "#1565C0"),
-                Triple("📋", "Rekrutmen",   "#6A1B9A"),
-                Triple("🕐", "Absensi",     "#00695C"),
-                Triple("💰", "Penggajian",  "#E65100"),
-                Triple("⭐", "Evaluasi",    "#F57F17"),
-                Triple("👤", "Kelola Akun", "#0277BD"),
-                Triple("⚙️", "Pengaturan",  "#37474F")
+                Triple("👥", R.string.menu_employee,    "#1565C0"),
+                Triple("📋", R.string.menu_recruitment,   "#6A1B9A"),
+                Triple("🕐", R.string.menu_attendance,     "#00695C"),
+                Triple("💰", R.string.menu_payroll,  "#E65100"),
+                Triple("⭐", R.string.menu_evaluation,    "#F57F17"),
+                Triple("👤", R.string.menu_user_management, "#0277BD"),
+                Triple("⚙️", R.string.menu_settings,  "#37474F")
             )
             "HR_MANAGER" -> listOf(
-                Triple("👥", "Karyawan",    "#1565C0"),
-                Triple("📋", "Rekrutmen",   "#6A1B9A"),
-                Triple("🕐", "Absensi",     "#00695C"),
-                Triple("💰", "Penggajian",  "#E65100"),
-                Triple("⭐", "Evaluasi",    "#F57F17"),
-                Triple("👤", "Kelola Akun", "#0277BD")
+                Triple("👥", R.string.menu_employee,    "#1565C0"),
+                Triple("📋", R.string.menu_recruitment,   "#6A1B9A"),
+                Triple("🕐", R.string.menu_attendance,     "#00695C"),
+                Triple("💰", R.string.menu_payroll,  "#E65100"),
+                Triple("⭐", R.string.menu_evaluation,    "#F57F17"),
+                Triple("👤", R.string.menu_user_management, "#0277BD")
             )
             "DEPT_MANAGER" -> listOf(
-                Triple("👥", "Tim Saya",    "#1565C0"),
-                Triple("🕐", "Absensi Tim", "#00695C"),
-                Triple("✅", "Approve Cuti","#AD1457"),
-                Triple("⭐", "Evaluasi Tim","#F57F17")
+                Triple("👥", R.string.menu_my_team,    "#1565C0"),
+                Triple("🕐", R.string.menu_team_attendance, "#00695C"),
+                Triple("✅", R.string.menu_approve_leave,"#AD1457"),
+                Triple("⭐", R.string.menu_team_evaluation,"#F57F17")
             )
             "EMPLOYEE" -> listOf(
-                Triple("👤", "Profil Saya", "#0277BD"),
-                Triple("🕐", "Absensi",     "#00695C"),
-                Triple("📝", "Ajukan Cuti", "#AD1457"),
-                Triple("💰", "Slip Gaji",   "#E65100")
+                Triple("👤", R.string.menu_my_profile, "#0277BD"),
+                Triple("🕐", R.string.menu_attendance,     "#00695C"),
+                Triple("📝", R.string.menu_request_leave, "#AD1457"),
+                Triple("💰", R.string.menu_pay_slip,   "#E65100")
             )
             else -> emptyList()
         }
-        menus.forEach { (icon, title, color) -> gridMenu.addView(createMenuCard(icon, title, color)) }
+        menus.forEach { (icon, titleRes, color) -> gridMenu.addView(createMenuCard(icon, titleRes, color)) }
     }
 
-    private fun createMenuCard(icon: String, title: String, colorHex: String): CardView {
+    private fun createMenuCard(icon: String, titleRes: Int, colorHex: String): CardView {
+        val title = getString(titleRes)
         val card = CardView(this)
         val params = GridLayout.LayoutParams()
         params.width = 0; params.height = GridLayout.LayoutParams.WRAP_CONTENT
@@ -179,50 +180,50 @@ class DashboardActivity : AppCompatActivity() {
         card.foreground = obtainStyledAttributes(intArrayOf(android.R.attr.selectableItemBackground)).getDrawable(0)
 
         card.setOnClickListener {
-            when (title) {
-                "Karyawan" -> {
+            when (titleRes) {
+                R.string.menu_employee -> {
                     val i = Intent(this, EmployeeListActivity::class.java)
                     i.putExtra("USER_ROLE", userRole); i.putExtra("USER_ID", userId)
                     startActivity(i)
                 }
-                "Tim Saya" -> {
+                R.string.menu_my_team -> {
                     val i = Intent(this, EmployeeListActivity::class.java)
                     i.putExtra("USER_ROLE", userRole); i.putExtra("USER_ID", userId)
                     startActivity(i)
                 }
-                "Absensi", "Absensi Tim" -> {
+                R.string.menu_attendance, R.string.menu_team_attendance -> {
                     val i = Intent(this, AttendanceActivity::class.java)
                     i.putExtra("EMPLOYEE_ID", employeeId); i.putExtra("USER_ROLE", userRole); i.putExtra("USER_ID", userId)
                     startActivity(i)
                 }
-                "Ajukan Cuti" -> {
+                R.string.menu_request_leave -> {
                     val i = Intent(this, LeaveRequestActivity::class.java)
                     i.putExtra("EMPLOYEE_ID", employeeId); i.putExtra("USER_ID", userId); startActivity(i)
                 }
-                "Approve Cuti" -> startActivity(Intent(this, LeaveApprovalActivity::class.java))
-                "Penggajian"   -> startActivity(Intent(this, PayrollActivity::class.java))
-                "Slip Gaji"    -> {
+                R.string.menu_approve_leave -> startActivity(Intent(this, LeaveApprovalActivity::class.java))
+                R.string.menu_payroll -> startActivity(Intent(this, PayrollActivity::class.java))
+                R.string.menu_pay_slip -> {
                     val i = Intent(this, SlipGajiActivity::class.java)
                     i.putExtra("EMPLOYEE_ID", employeeId); i.putExtra("USER_ID", userId); startActivity(i)
                 }
-                "Rekrutmen"    -> startActivity(Intent(this, RecruitmentActivity::class.java))
-                "Evaluasi", "Evaluasi Tim" -> {
+                R.string.menu_recruitment -> startActivity(Intent(this, RecruitmentActivity::class.java))
+                R.string.menu_evaluation, R.string.menu_team_evaluation -> {
                     val i = Intent(this, EvaluationActivity::class.java)
                     i.putExtra("USER_ROLE", userRole); i.putExtra("USER_ID", userId)
                     startActivity(i)
                 }
-                "Profil Saya"  -> {
+                R.string.menu_my_profile -> {
                     val i = Intent(this, ProfileActivity::class.java)
                     i.putExtra("USER_ID", userId); i.putExtra("EMPLOYEE_ID", employeeId)
                     i.putExtra("USERNAME", username)
                     startActivity(i)
                 }
-                "Kelola Akun"  -> {
+                R.string.menu_user_management -> {
                     val i = Intent(this, UserManagementActivity::class.java)
                     i.putExtra("USER_ROLE", userRole); startActivity(i)
                 }
-                "Pengaturan"   -> startActivity(Intent(this, SettingsActivity::class.java))
-                else -> Toast.makeText(this, "$title segera hadir!", Toast.LENGTH_SHORT).show()
+                R.string.menu_settings -> startActivity(Intent(this, SettingsActivity::class.java))
+                else -> Toast.makeText(this, getString(R.string.coming_soon_format, title), Toast.LENGTH_SHORT).show()
             }
         }
         return card

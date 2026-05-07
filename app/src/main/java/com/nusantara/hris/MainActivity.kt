@@ -46,7 +46,7 @@ class MainActivity : AppCompatActivity() {
             val u = etUsername.text.toString().trim()
             val p = etPassword.text.toString().trim()
             if (u.isEmpty() || p.isEmpty()) {
-                Toast.makeText(this, "Username dan Password wajib diisi!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_empty_credentials), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             doLogin(u, p)
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 } else {
-                    Toast.makeText(this@MainActivity, "Username atau Password salah!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.error_invalid_credentials), Toast.LENGTH_SHORT).show()
                 }
             }
         }
