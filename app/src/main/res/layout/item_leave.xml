@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF">
+
+        <!-- Header item -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvEmployeeName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nama Karyawan"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#212121"/>
+
+            <TextView
+                android:id="@+id/tvLeaveStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PENDING"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:background="@drawable/bg_badge_orange"/>
+
+        </LinearLayout>
+
+        <!-- Jenis & Tanggal -->
+        <TextView
+            android:id="@+id/tvLeaveType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cuti Tahunan"
+            android:textSize="13sp"
+            android:textColor="#1A237E"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/tvLeaveDates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="15 Jan - 17 Jan 2025"
+            android:textSize="13sp"
+            android:textColor="#757575"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/tvLeaveReason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Alasan..."
+            android:textSize="13sp"
+            android:textColor="#9E9E9E"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Tombol Approve/Reject (hanya muncul untuk manager) -->
+        <LinearLayout
+            android:id="@+id/layoutActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnApprove"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✅ SETUJU"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:padding="10dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_button_green"/>
+
+            <Button
+                android:id="@+id/btnReject"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="❌ TOLAK"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:padding="10dp"
+                android:background="@drawable/bg_button_red"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

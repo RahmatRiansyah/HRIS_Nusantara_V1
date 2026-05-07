@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:background="#FFFFFF">
+
+        <!-- Header: Nama + Status Badge -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+            <TextView android:id="@+id/tvPayrollEmployee" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="Nama Karyawan" android:textSize="15sp"
+                android:textStyle="bold" android:textColor="#212121"/>
+            <TextView android:id="@+id/tvPayrollStatus" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="STATUS"
+                android:textSize="10sp" android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+                android:background="@drawable/bg_badge_green"/>
+        </LinearLayout>
+
+        <!-- Bulan -->
+        <TextView android:id="@+id/tvPayrollMonth" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Januari 2024"
+            android:textSize="13sp" android:textColor="#1A237E"
+            android:textStyle="bold" android:layout_marginBottom="8dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+
+        <!-- Rincian Gaji -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Gaji Pokok"
+                android:textSize="13sp" android:textColor="#757575"/>
+            <TextView android:id="@+id/tvBasicSalary" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Rp 0"
+                android:textSize="13sp" android:textColor="#212121"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Tunjangan"
+                android:textSize="13sp" android:textColor="#2E7D32"/>
+            <TextView android:id="@+id/tvAllowance" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="+ Rp 0"
+                android:textSize="13sp" android:textColor="#2E7D32"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Potongan"
+                android:textSize="13sp" android:textColor="#C62828"/>
+            <TextView android:id="@+id/tvDeduction" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="- Rp 0"
+                android:textSize="13sp" android:textColor="#C62828"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
+
+        <!-- Total -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Total Gaji"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="#1A237E"/>
+            <TextView android:id="@+id/tvTotalSalary" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Rp 0"
+                android:textSize="15sp" android:textStyle="bold" android:textColor="#1A237E"/>
+        </LinearLayout>
+
+        <!-- Tombol Update Status (PENDING → APPROVED → PAID) -->
+        <Button android:id="@+id/btnUpdateStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Update Status" android:textColor="#FFFFFF"
+            android:textSize="12sp" android:padding="8dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

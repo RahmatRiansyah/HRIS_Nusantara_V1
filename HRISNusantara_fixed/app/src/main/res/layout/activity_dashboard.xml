@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Header Gradient -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_gradient"
+        android:padding="20dp"
+        android:orientation="vertical">
+
+        <!-- Top Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="HRIS Nusantara" android:textColor="#B0BEC5"
+                    android:textSize="11sp" android:letterSpacing="0.1"/>
+                <TextView android:id="@+id/tvWelcome" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Selamat Datang!"
+                    android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvRole" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Role"
+                    android:textColor="#B0BEC5" android:textSize="12sp"/>
+            </LinearLayout>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="48dp" android:layout_height="48dp"
+                app:cardCornerRadius="24dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="#3949AB">
+                <TextView android:id="@+id/tvAvatar" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:text="A"
+                    android:textColor="#FFFFFF" android:textSize="20sp"
+                    android:textStyle="bold" android:gravity="center"/>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+        <!-- Clock Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            app:cardBackgroundColor="#1E2A85">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:padding="16dp"
+                android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvTime" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="00:00:00"
+                        android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tvDate" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Senin, 1 Januari 2025"
+                        android:textColor="#B0BEC5" android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="end">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="PT Nusantara" android:textColor="#B0BEC5" android:textSize="11sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Teknologi" android:textColor="#B0BEC5" android:textSize="11sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Menu Utama" android:textSize="13sp" android:textStyle="bold"
+        android:textColor="@color/text_secondary" android:letterSpacing="0.08"
+        android:layout_marginStart="16dp" android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Menu Grid -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:scrollbarThumbVertical="@android:color/transparent">
+        <GridLayout android:id="@+id/gridMenu" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:columnCount="2" android:padding="8dp"/>
+    </ScrollView>
+
+    <!-- Bottom Bar — padding bawah otomatis menyesuaikan navigation bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/white" android:elevation="8dp" android:padding="12dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Keluar"
+            android:textColor="@color/danger"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            app:strokeColor="@color/danger" app:cornerRadius="12dp"/>
+    </LinearLayout>
+
+</LinearLayout>
